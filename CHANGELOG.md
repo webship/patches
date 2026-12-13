@@ -7,6 +7,12 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+## [12.0.19] - 2026-12-14
+
+- Add the Views Bulk Operations patch for [#3624972](https://www.drupal.org/i/3624972) MR !187 (for 4.4.10): service closures instead of the lazy arguments Drupal's container dumper cannot dump on Drupal 12 ([#98](https://github.com/webship/patches/pull/98), patch file in [#95](https://github.com/webship/patches/pull/95))
+- Add the Webform patch for [#3635342](https://www.drupal.org/i/3635342) MR !973 (for 6.3.2): `WebformEntityStorage` no longer redeclares the `$languageManager` that Drupal 12 types ([#99](https://github.com/webship/patches/pull/99), patch file in [#96](https://github.com/webship/patches/pull/96))
+- Add the Display Builder patch for [#3645812](https://www.drupal.org/i/3645812), the runtime part of MR !622 (merged on 1.0.x, unreleased) for 1.0.0-beta10: no removed `Htmx::prompt()`/`ext()` or `user_role_change_permissions()`, library dependencies ([#100](https://github.com/webship/patches/pull/100), patch file in [#97](https://github.com/webship/patches/pull/97))
+
 ## [12.0.18] - 2026-12-13
 
 - Remove the four Field Validation Drupal 12 patches ([#3598270](https://www.drupal.org/i/3598270) MR !22 and its info file, the plugin Attribute file, the method signatures file): field_validation 3.0.2 declares `^12`, has the Attribute class and no longer has the method the signatures file changed; the files no longer applied, which stopped `composer create-project drupal/webship_project:12.0.x-dev` and the `webship_project` / `webships_project` 12.0.x pipelines
