@@ -278,7 +278,8 @@
             "drupal/views_bulk_operations": {
                 "Drupal 12 compatibility (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--info-yml.patch",
                 "Drupal 12: method signatures changed in core and Symfony 8 (re-rolled for 4.4.10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-12-13--d12--signatures--4-4-10.patch",
-                "Drupal 12: config schema constraints as keyed options": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--config-schema.patch"
+                "Drupal 12: config schema constraints as keyed options": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-10-04--d12--config-schema.patch",
+                "Issue #3624972: Replace the lazy service loading that Drupal's container does not support (for 4.4.10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_operations--2026-12-14--3624972--mr-187.patch"
             },
             "drupal/webform": {
                 "Issue #3537358: Support PHP attributes for plugin definitions and convert Webform's own plugins (re-rolled for 6.3.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/webform--2026-12-13--3537358--mr-659--6-3-2.patch",
