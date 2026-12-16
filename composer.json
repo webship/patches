@@ -111,8 +111,7 @@
                 "Issue #3592591: ConsumerListBuilder::getOperations() forward-compatible signature": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/consumers--2026-10-01--3592591--mr-29.patch"
             },
             "drupal/display_builder": {
-                "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-11-18--3620792--mr-460--1-0-0-beta10.patch",
-                "Issue #3645812: Drupal 11.5 compatibility, the runtime part of MR !622 (from 1.0.x, unreleased, for 1.0.0-beta10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-12-14--3645812--mr-622--1-0-0-beta10.patch"
+                "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta10)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-11-18--3620792--mr-460--1-0-0-beta10.patch"
             },
             "drupal/drupical": {
                 "Drupal 12 compatibility (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/drupical--2026-10-04--d12--info-yml.patch"

@@ -7,6 +7,7 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Remove the Display Builder patch for [#3645812](https://www.drupal.org/i/3645812) (the runtime part of MR !622): Display Builder 1.0.0-beta12 carries the whole MR, and the file no longer applied
 - Remove the UI Patterns patch for [#3588936](https://www.drupal.org/i/3588936) (Symfony Constraint API): UI Patterns 2.0.24 carries the `RequiredArrayValuesConstraint` constructor ([#3632340](https://www.drupal.org/i/3632340)) and declares `^12`, and the file no longer applied
 
 ## [12.0.19] - 2026-12-14
