@@ -7,10 +7,13 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
-- Remove the Drupical Drupal 12 patch (its info file): Drupical 1.0.3 declares `^10 || ^11 || ^12`, and the file no longer applied
-- Change the Display Builder patch for [#3620792](https://www.drupal.org/i/3620792) MR !460 to the file re-rolled for 1.0.0-beta12, which moved the submodule info files to `^11.4`; without it a Drupal 12 install stops at "module 'display_builder_entity_view_lb' is incompatible with this version of Drupal core" ([#102](https://github.com/webship/patches/pull/102) patch file)
-- Remove the Display Builder patch for [#3645812](https://www.drupal.org/i/3645812) (the runtime part of MR !622): Display Builder 1.0.0-beta12 carries the whole MR, and the file no longer applied
-- Remove the UI Patterns patch for [#3588936](https://www.drupal.org/i/3588936) (Symfony Constraint API): UI Patterns 2.0.24 carries the `RequiredArrayValuesConstraint` constructor ([#3632340](https://www.drupal.org/i/3632340)) and declares `^12`, and the file no longer applied
+## [12.0.20] - 2026-12-16
+
+- Remove the UI Patterns patch for [#3588936](https://www.drupal.org/i/3588936) (Symfony Constraint API): UI Patterns 2.0.24 carries the `RequiredArrayValuesConstraint` constructor ([#3632340](https://www.drupal.org/i/3632340)) and declares `^12`, and the file no longer applied ([#103](https://github.com/webship/patches/pull/103))
+- Remove the Display Builder patch for [#3645812](https://www.drupal.org/i/3645812) (the runtime part of MR !622): Display Builder 1.0.0-beta12 carries the whole MR, and the file no longer applied ([#104](https://github.com/webship/patches/pull/104))
+- Change the Display Builder patch for [#3620792](https://www.drupal.org/i/3620792) MR !460 to the file re-rolled for 1.0.0-beta12, which moved the submodule info files to `^11.4`; without it a Drupal 12 install stops at "module 'display_builder_entity_view_lb' is incompatible with this version of Drupal core" ([#105](https://github.com/webship/patches/pull/105), patch file in [#102](https://github.com/webship/patches/pull/102))
+- Remove the Drupical Drupal 12 patch (its info file): Drupical 1.0.3 declares `^10 || ^11 || ^12`, and the file no longer applied ([#106](https://github.com/webship/patches/pull/106))
+  - The removed and replaced files stay on the `patches` branch, as the earlier removals keep theirs
 
 ## [12.0.19] - 2026-12-14
 
