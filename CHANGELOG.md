@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Remove the UI Patterns patch for [#3588936](https://www.drupal.org/i/3588936) (Symfony Constraint API): UI Patterns 2.0.24 carries the `RequiredArrayValuesConstraint` constructor ([#3632340](https://www.drupal.org/i/3632340)) and declares `^12`, and the file no longer applied
+
 ## [12.0.19] - 2026-12-14
 
 - Add the Views Bulk Operations patch for [#3624972](https://www.drupal.org/i/3624972) MR !187 (for 4.4.10): service closures instead of the lazy arguments Drupal's container dumper cannot dump on Drupal 12 ([#98](https://github.com/webship/patches/pull/98), patch file in [#95](https://github.com/webship/patches/pull/95))
