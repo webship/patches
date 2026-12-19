@@ -72,7 +72,7 @@
                 "Drupal 12: RequirementSeverity": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/automatic_updates--2026-10-04--d12--requirement-severity.patch"
             },
             "drupal/better_exposed_filters": {
-                "Drupal 12: config schema constraints as keyed options": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/better_exposed_filters--2026-10-04--d12--config-schema.patch"
+                "Drupal 12: config schema constraints as keyed options (Better Exposed Filters 8.0.1)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/better_exposed_filters--2026-12-19--d12--config-schema--8-0-1.patch"
             },
             "drupal/book": {
                 "Issue #3595865: Automated Drupal 12 compatibility fixes for book 3.0.x-dev (constraints and schema)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/book--2026-10-04--3595865--constraints-schema.patch"
@@ -109,9 +109,6 @@
             "drupal/consumers": {
                 "Issue #3596612: Automated Drupal 12 compatibility fixes for consumers 1.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/consumers--2026-10-01--3596612--mr-31.patch",
                 "Issue #3592591: ConsumerListBuilder::getOperations() forward-compatible signature": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/consumers--2026-10-01--3592591--mr-29.patch"
-            },
-            "drupal/display_builder": {
-                "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta12)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-12-16--3620792--mr-460--1-0-0-beta12.patch"
             },
             "drupal/eca": {
                 "Drupal 12: config schema constraints as keyed options": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/eca--2026-10-04--d12--config-schema.patch"
@@ -166,7 +163,7 @@
                 "Issue #3136514: IEF complex widget: Re-ordering / weight sometimes not updated": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/inline_entity_form--2026-07-26--3136514--mr-126.patch"
             },
             "drupal/jsonapi_extras": {
-                "Issue #3591308: Automated Drupal 12 compatibility fixes for jsonapi_extras 3.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-10-01--3591308--info-yml.patch",
+                "Issue #3591308: Automated Drupal 12 compatibility fixes for jsonapi_extras 3.x-dev (core_version_requirement only, JSON:API Extras 3.29.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-12-19--3591308--info-yml--3-29-0.patch",
                 "Drupal 12: method signatures changed in core and Symfony 8": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-10-04--d12--signatures.patch",
                 "Drupal 12: resource type repository constructor with explicit services": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-10-04--d12--resource-type-repository.patch"
             },
@@ -219,9 +216,7 @@
                 "Issue #3610342: Automated Drupal 12 compatibility fixes for recaptcha_v3 2.0.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/recaptcha_v3--2026-10-01--3610342--info-yml.patch"
             },
             "drupal/redirect": {
-                "Issue #2879648: Redirects from aliased paths aren't triggered (Drupal 11.4, RedirectPathProcessorManager approach)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/redirect--2026-07-05--2879648--mr-202.patch",
-                "Issue #3602388: Automated Drupal 12 compatibility fixes for redirect 1.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/redirect--2026-10-01--3602388--info-yml.patch",
-                "Drupal 12: method signatures changed in core and Symfony 8": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/redirect--2026-10-04--d12--signatures.patch"
+                "Issue #2879648: Redirects from aliased paths aren't triggered (RedirectPathProcessorManager approach, Redirect 1.14.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/redirect--2026-12-19--2879648--mr-202--1-14-0.patch"
             },
             "drupal/restui": {
                 "Issue #3602536: Automated Drupal 12 compatibility fixes for restui 1.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/restui--2026-10-01--3602536--mr-11.patch"
