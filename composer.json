@@ -163,7 +163,7 @@
                 "Issue #3136514: IEF complex widget: Re-ordering / weight sometimes not updated": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/inline_entity_form--2026-07-26--3136514--mr-126.patch"
             },
             "drupal/jsonapi_extras": {
-                "Issue #3591308: Automated Drupal 12 compatibility fixes for jsonapi_extras 3.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-10-01--3591308--info-yml.patch",
+                "Issue #3591308: Automated Drupal 12 compatibility fixes for jsonapi_extras 3.x-dev (core_version_requirement only, JSON:API Extras 3.29.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-12-19--3591308--info-yml--3-29-0.patch",
                 "Drupal 12: method signatures changed in core and Symfony 8": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-10-04--d12--signatures.patch",
                 "Drupal 12: resource type repository constructor with explicit services": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/jsonapi_extras--2026-10-04--d12--resource-type-repository.patch"
             },

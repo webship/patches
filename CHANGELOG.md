@@ -10,6 +10,7 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 - Change the Better Exposed Filters Drupal 12 config schema patch to the file re-rolled for 8.0.1, which a Webship 12.0.x project resolves; the 7.x file stopped `composer create-project drupal/webship_project` ("No available patcher was able to apply patch"), and every package after it went unpatched. The test project now requires `~7.1.0 || ^8`, like webdev
 - Change the Redirect patch for [#2879648](https://www.drupal.org/i/2879648) to MR !202 as of 2026-12-17, re-rolled for Redirect 1.14.0, and remove the Redirect Drupal 12 info file and method signature patches: Redirect 1.14.0 declares `^12` and carries the signatures
 - Remove the Display Builder patch for [#3620792](https://www.drupal.org/i/3620792): Display Builder 1.0.0-beta13 carries it and declares `^11.4 || ^12` in every info file, and the file no longer applies
+- Change the JSON:API Extras Drupal 12 info patch for [#3591308](https://www.drupal.org/i/3591308) to the file re-rolled for 3.29.0, which declares `^10.3 || ^11` (file in [#110](https://github.com/webship/patches/pull/110))
   - The removed and replaced files stay on the `patches` branch
 
 ## [12.0.20] - 2026-12-16
