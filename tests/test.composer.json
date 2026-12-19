@@ -38,7 +38,7 @@
         "drupal/antibot": "^2.0",
         "drupal/autocomplete_deluxe": "~2.0",
         "drupal/automatic_updates": "^4.1",
-        "drupal/better_exposed_filters": "~7.0",
+        "drupal/better_exposed_filters": "~7.1.0 || ^8",
         "drupal/book": "~3.0",
         "drupal/captcha": "^2.0",
         "drupal/coffee": "^2.0",
