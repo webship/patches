@@ -38,12 +38,6 @@
         },
         "class": "Webship\\Patches\\Plugin\\PatchesPlugin",
         "patches": {
-            "drupal/ai": {
-                "Issue #3586520: Automated Drupal 12 compatibility fixes for ai 1.5.x-dev (core_version_requirement only, re-rolled for 1.5.2)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai--2026-11-07--3586520--mr-1663--info-yml--1-5-2.patch",
-                "Issue #3586520: Automated Drupal 12 compatibility fixes for ai 1.5.x-dev (RequirementSeverity)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai--2026-10-01--3586520--mr-1663--requirements.patch",
-                "Issue #3586667: Add the $object parameter to ExecutableInterface::execute() implementations": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai--2026-10-01--3586667--mr-1960.patch",
-                "Drupal 12: constraint named-argument constructor": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai--2026-10-04--d12--named-argument-constraint.patch"
-            },
             "drupal/ai_agents": {
                 "Issue #3586038: Automated Drupal 12 compatibility fixes for ai_agents 1.4.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-01--3586038--info-yml.patch",
                 "Drupal 12: method signatures changed in core and Symfony 8": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-04--d12--signatures.patch"
