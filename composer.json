@@ -50,7 +50,7 @@
                 "Issue #3622964: recaptcha_v3.settings is installed without a langcode": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/recaptcha_v3--2026-09-15--3622964--mr-47.patch"
             },
             "drupal/redirect": {
-                "Issue #2879648: Redirects from aliased paths aren't triggered (Drupal 11.4, RedirectPathProcessorManager approach)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/redirect--2026-07-05--2879648--mr-202.patch"
+                "Issue #2879648: Redirects from aliased paths aren't triggered (RedirectPathProcessorManager approach, Redirect 1.14.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/redirect--2026-12-19--2879648--mr-202--1-14-0.patch"
             },
             "drupal/views_bulk_edit": {
                 "Issue #3544584: Change default Change method to Replace the current value when configuring Modify field values action": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/views_bulk_edit--2025-09-03--3544584--mr-44.patch"
