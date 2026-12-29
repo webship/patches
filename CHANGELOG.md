@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Change the test project to require `drupal/core` `~11.4.0` instead of `drupal/core-recommended` `~11.4.0`: since 2026-12-28 every recent `drupal/core-recommended` release pins `masterminds/html5` `~2.12.0`, which Composer blocks for security advisories, so the test install no longer resolved. `drupal/core` allows the fixed `masterminds/html5` 2.15.1
+
 ## [11.0.4] - 2026-11-22
 
 - Change the two Entity Embed feature patches ([#3070343](https://www.drupal.org/i/3070343), [#2679875](https://www.drupal.org/i/2679875)) to the files re-rolled for Entity Embed 1.8.0, which moved its hooks into a class, and remove the [#3531672](https://www.drupal.org/i/3531672) file 1.8.0 now carries: none of the three applied, which stopped `composer create-project drupal/webship_project:11.0.x-dev` ([#89](https://github.com/webship/patches/pull/89), patch files in [#85](https://github.com/webship/patches/pull/85))
