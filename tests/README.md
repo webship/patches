@@ -26,7 +26,7 @@ composer --working-dir=tests/build install 2>&1 | tee tests/build/install.log
 php tests/verify-applied-patches.php tests/build tests/build/install.log
 ```
 
-[`test.composer.json`](test.composer.json) is an ordinary Drupal project: it requires `drupal/core-recommended`, the modules this branch declares patches for (at the constraints Webship uses), and `webship/patches` itself from the checkout through a `path` repository. `composer install` therefore exercises the real plugin — allowlist, late activation, `cweagans/composer-patches` — against real packages.
+[`test.composer.json`](test.composer.json) is an ordinary Drupal project: it requires `drupal/core` (not `drupal/core-recommended`, whose exact pins can hold a package Composer blocks for a security advisory), the modules this branch declares patches for (at the constraints Webship uses), and `webship/patches` itself from the checkout through a `path` repository. `composer install` therefore exercises the real plugin — allowlist, late activation, `cweagans/composer-patches` — against real packages.
 
 The install runs with `exit-on-patch-failure`, so a patch that no longer applies already fails the build. On top of that, `verify-applied-patches.php` asserts that **every** patch declared for an installed package was actually applied (evidence: `patches.lock.json`, or the patch URL in the install log), so a patch that is silently skipped — filtered out by the allowlist, dropped by a resolver bug — fails too.
 
