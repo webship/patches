@@ -1,12 +1,13 @@
 # Changelog — webship/patches (`11.0.x`)
 
 All notable changes on the `11.0.x` branch of [`webship/patches`](https://github.com/webship/patches), newest first.
-`12.0.x` targets Webship `12.0.x` and the website project; `11.0.x` targets Webship `11.0.x`. Both run on Drupal core `~11.4.0` for now.
+`12.0.x` targets Webship `12.0.x` and the website project; `11.0.x` targets Webship `11.0.x`. Their test projects run on Drupal core `~11.5.0`.
 Each release lists the commits — merged pull requests and the drupal.org issues they reference — since the previous release.
 `#N` links to the pull request; 7-digit `#NNNNNNN` refs are drupal.org issues.
 
 ## [Unreleased]
 
+- Change the test project to require `drupal/core` `~11.5.0` instead of `drupal/core-recommended` `~11.4.0`: since 2026-12-28 every `drupal/core-recommended` release pins `masterminds/html5` `~2.12.0`, which Composer blocks for security advisories, so the test install no longer resolved. `drupal/core` allows the fixed `masterminds/html5` 2.15.1, and `~11.5.0` is the core a Webship 12.0.x project resolves today
 - Change the Better Exposed Filters Drupal 12 config schema patch to the file re-rolled for 8.0.1, which a Webship 12.0.x project resolves; the 7.x file stopped `composer create-project drupal/webship_project` ("No available patcher was able to apply patch"), and every package after it went unpatched. The test project now requires `~7.1.0 || ^8`, like webdev
 - Change the Redirect patch for [#2879648](https://www.drupal.org/i/2879648) to MR !202 as of 2026-12-17, re-rolled for Redirect 1.14.0, and remove the Redirect Drupal 12 info file and method signature patches: Redirect 1.14.0 declares `^12` and carries the signatures
 - Remove the Display Builder patch for [#3620792](https://www.drupal.org/i/3620792): Display Builder 1.0.0-beta13 carries it and declares `^11.4 || ^12` in every info file, and the file no longer applies
