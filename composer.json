@@ -39,9 +39,6 @@
                 "Issue #3070343: Allow to add a Drupal core link with Link Widget for Image entities using Entity Embed Dialog in CKEditor (re-rolled for 1.8.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/entity_embed--2026-11-22--3070343-37--1-8-0.patch",
                 "Issue #2679875: Inline Entity Form integration (re-rolled for 1.8.0)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/entity_embed--2026-11-22--2679875-27--1-8-0.patch"
             },
-            "drupal/gin": {
-                "fix: #3590827 Sticky form actions appear on node revision revert/delete confirm forms (incomplete exclusion pattern)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/gin--2026-07-26--3590827--mr-787.patch"
-            },
             "drupal/google_analytics": {
                 "fix: #3562288 PHP 8.4 - Implicit Nullable Parameters for Google Analytics": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/google_analytics--2025-12-09--3562288--mr-45.patch"
             },
