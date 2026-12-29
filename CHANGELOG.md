@@ -7,9 +7,12 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
-- Change the test project to require `drupal/core` `~11.4.0` instead of `drupal/core-recommended` `~11.4.0`: since 2026-12-28 every recent `drupal/core-recommended` release pins `masterminds/html5` `~2.12.0`, which Composer blocks for security advisories, so the test install no longer resolved. `drupal/core` allows the fixed `masterminds/html5` 2.15.1
-- Remove the Gin patch for [#3590827](https://www.drupal.org/i/3590827) MR !787: Gin 5.0.17 carries the fix (form IDs ending in `_confirm` get no sticky actions), and the file no longer applied to Gin 5.0.18; the weekly 11.0.x run had been red on it since 2026-12-21
-- Change the Redirect patch for [#2879648](https://www.drupal.org/i/2879648) to the MR !202 file re-rolled for Redirect 1.14.0, the one 12.0.x uses since 12.0.21: the 2026-07-05 file no longer applied to Redirect 1.14.0 (file in [#108](https://github.com/webship/patches/pull/108))
+## [11.0.5] - 2026-12-29
+
+- Change the test project to require `drupal/core` `~11.4.0` instead of `drupal/core-recommended` `~11.4.0`: since 2026-12-28 every recent `drupal/core-recommended` release pins `masterminds/html5` `~2.12.0`, which Composer blocks for security advisories, so the test install no longer resolved. `drupal/core` allows the fixed `masterminds/html5` 2.15.1 ([#120](https://github.com/webship/patches/pull/120))
+- Remove the Gin patch for [#3590827](https://www.drupal.org/i/3590827) MR !787: Gin 5.0.17 carries the fix (form IDs ending in `_confirm` get no sticky actions), and the file no longer applied to Gin 5.0.18; the weekly 11.0.x run had been red on it since 2026-12-21 ([#121](https://github.com/webship/patches/pull/121))
+- Change the Redirect patch for [#2879648](https://www.drupal.org/i/2879648) to the MR !202 file re-rolled for Redirect 1.14.0, the one 12.0.x uses since 12.0.21: the 2026-07-05 file no longer applied to Redirect 1.14.0 (file in [#108](https://github.com/webship/patches/pull/108)) ([#122](https://github.com/webship/patches/pull/122))
+  - The removed and replaced files stay on the `patches` branch, as the earlier removals keep theirs
 
 ## [11.0.4] - 2026-11-22
 
