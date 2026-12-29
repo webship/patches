@@ -24,8 +24,8 @@
     "require": {
         "composer/installers": "~2",
         "cweagans/composer-patches": "~2.0",
+        "drupal/core": "~11.4.0",
         "drupal/core-composer-scaffold": "~11.4.0",
-        "drupal/core-recommended": "~11.4.0",
         "drupal/embed": "~1",
         "drupal/entity_embed": "~1",
         "drupal/gin": "~5",

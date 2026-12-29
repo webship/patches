@@ -7,6 +7,10 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Change the test project to require `drupal/core` `~11.4.0` instead of `drupal/core-recommended` `~11.4.0`: since 2026-12-28 every recent `drupal/core-recommended` release pins `masterminds/html5` `~2.12.0`, which Composer blocks for security advisories, so the test install no longer resolved. `drupal/core` allows the fixed `masterminds/html5` 2.15.1
+- Remove the Gin patch for [#3590827](https://www.drupal.org/i/3590827) MR !787: Gin 5.0.17 carries the fix (form IDs ending in `_confirm` get no sticky actions), and the file no longer applied to Gin 5.0.18; the weekly 11.0.x run had been red on it since 2026-12-21
+- Change the Redirect patch for [#2879648](https://www.drupal.org/i/2879648) to the MR !202 file re-rolled for Redirect 1.14.0, the one 12.0.x uses since 12.0.21: the 2026-07-05 file no longer applied to Redirect 1.14.0 (file in [#108](https://github.com/webship/patches/pull/108))
+
 ## [11.0.4] - 2026-11-22
 
 - Change the two Entity Embed feature patches ([#3070343](https://www.drupal.org/i/3070343), [#2679875](https://www.drupal.org/i/2679875)) to the files re-rolled for Entity Embed 1.8.0, which moved its hooks into a class, and remove the [#3531672](https://www.drupal.org/i/3531672) file 1.8.0 now carries: none of the three applied, which stopped `composer create-project drupal/webship_project:11.0.x-dev` ([#89](https://github.com/webship/patches/pull/89), patch files in [#85](https://github.com/webship/patches/pull/85))
