@@ -7,7 +7,9 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
-- Add the OpenAPI patch for [#3606517](https://git.drupalcode.org/project/openapi/-/work_items/3606517) MR !28 (for 8.x-2.3): Symfony 8 removes `Request::get()`, so on Drupal 12 the Swagger UI page and the specification route returned a 500 (file in [#134](https://github.com/webship/patches/pull/134))
+## [12.0.26] - 2026-12-30
+
+- Add the OpenAPI patch for [#3606517](https://git.drupalcode.org/project/openapi/-/work_items/3606517) MR !28 (for 8.x-2.3): Symfony 8 removes `Request::get()`, so on Drupal 12 the Swagger UI page and the specification route returned a 500 ([#135](https://github.com/webship/patches/pull/135), file in [#134](https://github.com/webship/patches/pull/134))
 
 ## [12.0.25] - 2026-12-30
 
