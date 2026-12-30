@@ -7,7 +7,9 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
-- Add the Pathauto patch for [#3650415](https://www.drupal.org/i/3650415) MR !200 (for 8.x-1.16): on PHP 8.6, `mb_regex_encoding()` and `mb_eregi_replace()` are deprecated, and saving a node with an alias showed two "Deprecated function" messages; the ignore words now go through `preg_replace()` with `iu` (file in [#127](https://github.com/webship/patches/pull/127))
+## [12.0.24] - 2026-12-30
+
+- Add the Pathauto patch for [#3650415](https://www.drupal.org/i/3650415) MR !200 (for 8.x-1.16): on PHP 8.6, `mb_regex_encoding()` and `mb_eregi_replace()` are deprecated, and saving a node with an alias showed two "Deprecated function" messages; the ignore words now go through `preg_replace()` with `iu` ([#128](https://github.com/webship/patches/pull/128), file in [#127](https://github.com/webship/patches/pull/127))
 
 ## [12.0.23] - 2026-12-30
 
