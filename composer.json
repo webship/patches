@@ -190,6 +190,9 @@
             "drupal/openapi_ui_swagger": {
                 "Issue #3601706: Automated Drupal 12 compatibility fixes for openapi_ui_swagger 1.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/openapi_ui_swagger--2026-10-01--3601706--mr-9.patch"
             },
+            "drupal/pathauto": {
+                "Issue #3650415: mb_regex_encoding() and mb_eregi_replace() are deprecated on PHP 8.6, so saving a node with an alias shows deprecation messages": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/pathauto--2026-12-30--3650415--mr-200.patch"
+            },
             "drupal/project_browser": {
                 "Issue #3602187: Drupal 12 compatibility (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/project_browser--2026-10-04--3602187--info-yml.patch"
             },

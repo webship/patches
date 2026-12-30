@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Add the Pathauto patch for [#3650415](https://www.drupal.org/i/3650415) MR !200 (for 8.x-1.16): on PHP 8.6, `mb_regex_encoding()` and `mb_eregi_replace()` are deprecated, and saving a node with an alias showed two "Deprecated function" messages; the ignore words now go through `preg_replace()` with `iu` (file in [#127](https://github.com/webship/patches/pull/127))
+
 ## [12.0.23] - 2026-12-30
 
 - Add the Display Builder patch for [#3623215](https://www.drupal.org/i/3623215) (the MR !401 file for 1.0.0-beta10, which applies to 1.0.0-beta13): the `drupal/website` project template carried it in its own `extra.patches`, and Webship patches now live only in `webship/patches` and `webship/drupal-patches` ([#125](https://github.com/webship/patches/pull/125))
