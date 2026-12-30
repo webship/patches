@@ -281,6 +281,12 @@
             "drupal/ai_agents": {
                 "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-01--3586038--info-yml.patch": "<1.4",
                 "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-04--d12--signatures.patch": "<1.4"
+            },
+            "drupal/ai_provider_openai": {
+                "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_provider_openai--2026-10-01--3606117--info-yml.patch": "<1.3.0-rc1"
+            },
+            "drupal/gemini_provider": {
+                "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/gemini_provider--2026-10-01--3589187--info-yml.patch": "<1.2"
             }
         }
     }
