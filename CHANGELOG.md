@@ -7,7 +7,9 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
-- Limit the OpenAI Provider Drupal 12 info file patch ([#3606117](https://www.drupal.org/i/3606117)) to releases before 1.3.0-rc1 and the Gemini Provider one ([#3589187](https://www.drupal.org/i/3589187)) to releases before 1.2: OpenAI Provider 1.3.0-rc1 and Gemini Provider 1.3.0-alpha1 declare `^12`, and the files stopped the Drupal Website AI build, which resolves them. Webship projects still resolve 1.2.6 and 1.1.1, which need them
+## [12.0.28] - 2026-12-30
+
+- Limit the OpenAI Provider Drupal 12 info file patch ([#3606117](https://www.drupal.org/i/3606117)) to releases before 1.3.0-rc1 and the Gemini Provider one ([#3589187](https://www.drupal.org/i/3589187)) to releases before 1.2: OpenAI Provider 1.3.0-rc1 and Gemini Provider 1.3.0-alpha1 declare `^12`, and the files stopped the Drupal Website AI build, which resolves them. Webship projects still resolve 1.2.6 and 1.1.1, which need them ([#140](https://github.com/webship/patches/pull/140))
 
 ## [12.0.27] - 2026-12-30
 
