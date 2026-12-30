@@ -37,13 +37,18 @@ jobs:
         run: php tests/verify-patch-files.php upstream/patches
 
   apply-patches:
-    name: Patches apply (composer-patches ${{ matrix.composer-patches }})
+    name: Patches apply (composer-patches ${{ matrix.composer-patches }}, webship/patches in ${{ matrix.webship-patches }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         composer-patches:
           - '~2.0'
+        # Projects require webship/patches; a module's CI can take it as a dev
+        # dependency only. Its patches must apply both ways.
+        webship-patches:
+          - require
+          - require-dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,6 +65,11 @@ jobs:
         run: |
           mkdir -p tests/build
           cp tests/test.composer.json tests/build/composer.json
+
+      - name: Move webship/patches to require-dev
+        if: matrix.webship-patches == 'require-dev'
+        run: |
+          php -r '$f = "tests/build/composer.json"; $j = json_decode(file_get_contents($f), true); $j["require-dev"]["webship/patches"] = $j["require"]["webship/patches"]; unset($j["require"]["webship/patches"]); file_put_contents($f, json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");'
 
       - name: Pin cweagans/composer-patches ${{ matrix.composer-patches }}
         run: composer --working-dir=tests/build --no-interaction --no-update require cweagans/composer-patches:"${{ matrix.composer-patches }}"
@@ -83,6 +93,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: install-log-${{ github.run_id }}-composer-patches-${{ matrix.composer-patches }}
+          name: install-log-${{ github.run_id }}-composer-patches-${{ matrix.composer-patches }}-${{ matrix.webship-patches }}
           path: tests/build/install.log
           if-no-files-found: ignore
