@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Add the Display Builder patch for [#3623215](https://www.drupal.org/i/3623215) (the MR !401 file for 1.0.0-beta10, which applies to 1.0.0-beta13): the `drupal/website` project template carried it in its own `extra.patches`, and Webship patches now live only in `webship/patches` and `webship/drupal-patches`
+
 ## [12.0.22] - 2026-12-29
 
 - Change the test project to require `drupal/core` `~11.5.0` instead of `drupal/core-recommended` `~11.4.0`: since 2026-12-28 every `drupal/core-recommended` release pins `masterminds/html5` `~2.12.0`, which Composer blocks for security advisories, so the test install no longer resolved. `drupal/core` allows the fixed `masterminds/html5` 2.15.1, and `~11.5.0` is the core a Webship 12.0.x project resolves today ([#111](https://github.com/webship/patches/pull/111))
