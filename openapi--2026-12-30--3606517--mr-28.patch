@@ -1,0 +1,26 @@
+diff --git a/src/Controller/ApiSpecificationController.php b/src/Controller/ApiSpecificationController.php
+index 0021a9d..f0453e8 100644
+--- a/src/Controller/ApiSpecificationController.php
++++ b/src/Controller/ApiSpecificationController.php
+@@ -34,7 +34,7 @@ class ApiSpecificationController extends ControllerBase {
+    *   The JSON response.
+    */
+   public function getSpecification(OpenApiGeneratorInterface $openapi_generator, Request $request) {
+-    $options = $request->get('options', []);
++    $options = $request->query->all('options');
+     $openapi_generator->setOptions($options + $openapi_generator->getOptions());
+     $spec = $openapi_generator->getSpecification();
+     return new JsonResponse($spec);
+diff --git a/src/Controller/OpenApiUiController.php b/src/Controller/OpenApiUiController.php
+index 0b89407..e68637a 100644
+--- a/src/Controller/OpenApiUiController.php
++++ b/src/Controller/OpenApiUiController.php
+@@ -35,7 +35,7 @@ class OpenApiUiController extends ControllerBase {
+    *   The JSON response.
+    */
+   public function generate(OpenApiUiInterface $openapi_ui, OpenApiGeneratorInterface $openapi_generator, Request $request) {
+-    $options = $request->get('options', []);
++    $options = $request->query->all('options');
+     $openapi_generator->setOptions($options + $openapi_generator->getOptions());
+     $build = [
+       '#type' => 'openapi_ui',
