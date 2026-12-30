@@ -1,0 +1,24 @@
+diff --git a/src/AliasCleaner.php b/src/AliasCleaner.php
+index 96aa840..6bbbb58 100644
+--- a/src/AliasCleaner.php
++++ b/src/AliasCleaner.php
+@@ -203,15 +203,10 @@ class AliasCleaner implements AliasCleanerInterface {
+       $ignore_words = $config->get('ignore_words');
+       $ignore_words_regex = preg_replace(['/^[,\s]+|[,\s]+$/', '/[,\s]+/'], ['', '\b|\b'], $ignore_words);
+       if ($ignore_words_regex) {
+-        $this->cleanStringCache['ignore_words_regex'] = '\b' . $ignore_words_regex . '\b';
+-        if (function_exists('mb_eregi_replace')) {
+-          mb_regex_encoding('UTF-8');
+-          $this->cleanStringCache['ignore_words_callback'] = 'mb_eregi_replace';
+-        }
+-        else {
+-          $this->cleanStringCache['ignore_words_callback'] = 'preg_replace';
+-          $this->cleanStringCache['ignore_words_regex'] = '/' . $this->cleanStringCache['ignore_words_regex'] . '/i';
+-        }
++        // The mb_ereg functions are deprecated as of PHP 8.6. The "u" modifier
++        // matches the ignore words as UTF-8, as mb_eregi_replace() did.
++        $this->cleanStringCache['ignore_words_regex'] = '/\b' . $ignore_words_regex . '\b/iu';
++        $this->cleanStringCache['ignore_words_callback'] = 'preg_replace';
+       }
+     }
+ 
