@@ -1,0 +1,28 @@
+diff --git a/src/Plugin/openapi/OpenApiGenerator/JsonApiGenerator.php b/src/Plugin/openapi/OpenApiGenerator/JsonApiGenerator.php
+index 3e62641..a004283 100644
+--- a/src/Plugin/openapi/OpenApiGenerator/JsonApiGenerator.php
++++ b/src/Plugin/openapi/OpenApiGenerator/JsonApiGenerator.php
+@@ -897,7 +897,10 @@ class JsonApiGenerator extends OpenApiGeneratorBase {
+    */
+   protected function getBundleTag($entity_type_id, $bundle_name = NULL) {
+     static $tags = [];
+-    if (!isset($tags[$entity_type_id][$bundle_name])) {
++    // PHP 8.5 deprecates null as an array offset: an entity type without a
++    // bundle is cached under the empty string.
++    $bundle_key = $bundle_name ?? '';
++    if (!isset($tags[$entity_type_id][$bundle_key])) {
+       $entity_type = $this->entityTypeManager->getDefinition($entity_type_id);
+       $tag = $entity_type->getLabel();
+       if ($bundle_name && $bundle_type_id = $entity_type->getBundleEntityType()) {
+@@ -905,9 +908,9 @@ class JsonApiGenerator extends OpenApiGeneratorBase {
+           ->load($bundle_name);
+         $tag .= ' - ' . $bundle_entity->label();
+       }
+-      $tags[$entity_type_id][$bundle_name] = $tag;
++      $tags[$entity_type_id][$bundle_key] = $tag;
+     }
+-    return $tags[$entity_type_id][$bundle_name];
++    return $tags[$entity_type_id][$bundle_key];
+   }
+ 
+   /**
