@@ -37,7 +37,10 @@ class FilteredDependencies extends ResolverBase
         $patchesIgnore = (array) ($rootExtra['patches-ignore'] ?? []);
 
         $lockdata = $locker->getLockData();
-        foreach ($lockdata['packages'] as $p) {
+        // webship/patches can be a dev dependency, as in the CI of a module
+        // that requires it only to test with its patches.
+        $packages = array_merge($lockdata['packages'] ?? [], $lockdata['packages-dev'] ?? []);
+        foreach ($packages as $p) {
             $name = $p['name'];
 
             if (!$this->matchesAny($name, $allowed)) {
