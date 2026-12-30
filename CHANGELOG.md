@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Add the OpenAPI for JSON:API patch for [#3601706](https://git.drupalcode.org/project/openapi_jsonapi/-/work_items/3601706) MR !28 (for 3.0.6): on PHP 8.5 and later, every JSON:API document request logged "Using null as an array offset is deprecated" from `getBundleTag()` (file in [#137](https://github.com/webship/patches/pull/137))
+
 ## [12.0.26] - 2026-12-30
 
 - Add the OpenAPI patch for [#3606517](https://git.drupalcode.org/project/openapi/-/work_items/3606517) MR !28 (for 8.x-2.3): Symfony 8 removes `Request::get()`, so on Drupal 12 the Swagger UI page and the specification route returned a 500 ([#135](https://github.com/webship/patches/pull/135), file in [#134](https://github.com/webship/patches/pull/134))

@@ -179,7 +179,8 @@
                 "Issue #3606517: Request::get() is removed in Symfony 8, so the OpenAPI pages return a 500 on Drupal 12": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/openapi--2026-12-30--3606517--mr-28.patch"
             },
             "drupal/openapi_jsonapi": {
-                "Issue #3601702: Automated Drupal 12 compatibility fixes for openapi_jsonapi 3.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/openapi_jsonapi--2026-10-01--3601702--mr-23.patch"
+                "Issue #3601702: Automated Drupal 12 compatibility fixes for openapi_jsonapi 3.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/openapi_jsonapi--2026-10-01--3601702--mr-23.patch",
+                "Issue #3601706: Null as an array offset in getBundleTag() logs a deprecation on PHP 8.5 and later": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/openapi_jsonapi--2026-12-30--3601706--mr-28.patch"
             },
             "drupal/openapi_rest": {
                 "Issue #3601703: Automated Drupal 12 compatibility fixes for openapi_rest 2.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/openapi_rest--2026-10-01--3601703--mr-13.patch"
