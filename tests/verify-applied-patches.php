@@ -9,6 +9,9 @@
  *   - the patch was applied to the installed package — evidenced by
  *     patches.lock.json, or by the patch URL in the install log.
  *
+ * A patch limited by extra.patches-version-constraints to versions the test
+ * project does not install is reported as skipped too.
+ *
  * Patched packages that the test project does not install (a module that has
  * no release for this branch's Drupal core, for example) are reported as
  * skipped, not failed — there is nothing to patch.
@@ -30,6 +33,7 @@ if ($logFile === '' || !is_file($logFile)) {
 
 $plugin = json_decode((string) file_get_contents($repoRoot . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
 $patches = $plugin['extra']['patches'] ?? [];
+$constraints = $plugin['extra']['patches-version-constraints'] ?? [];
 
 $lock = json_decode((string) file_get_contents($projectDir . '/composer.lock'), true, 512, JSON_THROW_ON_ERROR);
 $installed = [];
@@ -54,6 +58,10 @@ foreach ($patches as $package => $packagePatches) {
     }
 
     foreach ($packagePatches as $description => $url) {
+        if (isset($constraints[$package][$url]) && !version_matches($installed[$package], $constraints[$package][$url])) {
+            $skipped[] = sprintf('%s (%s): %s — only for %s', $package, $installed[$package], $description, $constraints[$package][$url]);
+            continue;
+        }
         $total++;
 
         if (str_contains($log, $url) || ($patchesLock !== '' && str_contains($patchesLock, $url))) {
@@ -89,3 +97,15 @@ if ($applied === 0) {
 }
 
 echo "\nPASS — composer-patches applied every Webship patch on every installed package.\n";
+
+/**
+ * Checks an installed version against a Composer constraint.
+ *
+ * Uses composer/semver from the test project, as the plugin does inside Composer.
+ */
+function version_matches(string $version, string $constraint): bool
+{
+    global $projectDir;
+    require_once $projectDir . '/vendor/autoload.php';
+    return \Composer\Semver\Semver::satisfies($version, $constraint);
+}

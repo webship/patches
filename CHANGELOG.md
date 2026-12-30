@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Limit the two AI Agents Drupal 12 patches ([#3586038](https://www.drupal.org/i/3586038) info file, method signatures) to AI Agents below 1.4: 1.4.0-rc1 declares `^11 || ^12` and carries the signatures, and the files stopped an install that resolves it ("No available patcher"). Webship projects still resolve 1.3.6, which needs them. The plugin reads the new `extra.patches-version-constraints` of a dependency and skips a patch whose package is installed at a version outside its constraint
+
 ## [12.0.24] - 2026-12-30
 
 - Add the Pathauto patch for [#3650415](https://www.drupal.org/i/3650415) MR !200 (for 8.x-1.16): on PHP 8.6, `mb_regex_encoding()` and `mb_eregi_replace()` are deprecated, and saving a node with an alias showed two "Deprecated function" messages; the ignore words now go through `preg_replace()` with `iu` ([#128](https://github.com/webship/patches/pull/128), file in [#127](https://github.com/webship/patches/pull/127))
