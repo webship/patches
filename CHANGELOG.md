@@ -7,6 +7,8 @@ Each release lists the commits — merged pull requests and the drupal.org issue
 
 ## [Unreleased]
 
+- Add the OpenAPI patch for [#3606517](https://git.drupalcode.org/project/openapi/-/work_items/3606517) MR !28 (for 8.x-2.3): Symfony 8 removes `Request::get()`, so on Drupal 12 the Swagger UI page and the specification route returned a 500 (file in [#134](https://github.com/webship/patches/pull/134))
+
 ## [12.0.25] - 2026-12-30
 
 - Limit the two AI Agents Drupal 12 patches ([#3586038](https://www.drupal.org/i/3586038) info file, method signatures) to AI Agents below 1.4: 1.4.0-rc1 declares `^11 || ^12` and carries the signatures, and the files stopped an install that resolves it ("No available patcher"). Webship projects still resolve 1.3.6, which needs them. The plugin reads the new `extra.patches-version-constraints` of a dependency and skips a patch whose package is installed at a version outside its constraint ([#132](https://github.com/webship/patches/pull/132))
