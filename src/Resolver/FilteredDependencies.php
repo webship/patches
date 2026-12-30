@@ -5,17 +5,23 @@ namespace Webship\Patches\Resolver;
 use cweagans\Composer\Patch;
 use cweagans\Composer\PatchCollection;
 use cweagans\Composer\Resolver\ResolverBase;
+use Composer\Semver\Semver;
 
 /**
  * Replacement Dependencies resolver with:
  *  - Wildcard support in ignore-dependency-patches (fnmatch).
  *  - Allowlist via allowed-dependency-patches (default: webship/patches + webship/drupal-patches).
  *  - patches-ignore semantics from composer-patches v1.
+ *  - patches-version-constraints: a dependency can limit a patch to the
+ *    versions of the patched package it fits.
  *
  * Config (root composer.json):
  *   extra.composer-patches.ignore-dependency-patches: ["drupal/*", ...]
  *   extra.composer-patches.allowed-dependency-patches: ["webship/patches", "webship/drupal-patches"]
  *   extra.patches-ignore: { "<source-pkg>": { "<target-pkg>": ["<url>", ...] } }
+ *
+ * Config (the dependency's composer.json, next to its extra.patches):
+ *   extra.patches-version-constraints: { "<target-pkg>": { "<url>": "<constraint>" } }
  */
 class FilteredDependencies extends ResolverBase
 {
@@ -40,6 +46,10 @@ class FilteredDependencies extends ResolverBase
         // webship/patches can be a dev dependency, as in the CI of a module
         // that requires it only to test with its patches.
         $packages = array_merge($lockdata['packages'] ?? [], $lockdata['packages-dev'] ?? []);
+        $versions = [];
+        foreach ($packages as $p) {
+            $versions[$p['name']] = $p['version'];
+        }
         foreach ($packages as $p) {
             $name = $p['name'];
 
@@ -69,9 +79,21 @@ class FilteredDependencies extends ResolverBase
                 }
             }
 
+            $constraints = (array) ($p['extra']['patches-version-constraints'] ?? []);
             foreach ($this->findPatchesInJson($patches) as $package => $patchObjs) {
                 foreach ($patchObjs as $patch) {
                     /** @var Patch $patch */
+                    $constraint = $constraints[$package][$patch->url] ?? null;
+                    if ($constraint !== null && isset($versions[$package]) && !Semver::satisfies($versions[$package], $constraint)) {
+                        $this->io->write(sprintf(
+                            '  - <info>Skipping %s for %s %s: it is for %s.</info>',
+                            $patch->description,
+                            $package,
+                            $versions[$package],
+                            $constraint
+                        ));
+                        continue;
+                    }
                     $patch->extra['provenance'] = "dependency:" . $package;
                     $collection->addPatch($patch);
                 }

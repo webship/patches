@@ -140,8 +140,22 @@ Matching is by URL string, the same as for `webship/patches`.
 
 The `patches-file` JSON has the same shape as the `patches` block at root level, just nested under a `patches` key.
 
+## `patches-version-constraints`
+
+Limits a patch that a dependency declares to the versions of the patched package it fits. It sits in the dependency's own `composer.json` (here, `webship/patches`), next to its `extra.patches`: target package, then patch URL, then a Composer version constraint. A patch whose package is installed at a version outside the constraint is skipped, with a line in the Composer output.
+
+```json
+"patches-version-constraints": {
+    "drupal/ai_agents": {
+        "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-04--d12--signatures.patch": "<1.4"
+    }
+}
+```
+
+Use it when two releases are in use at the same time and only the older one needs the patch.
+
 ## Resolution order
 
 1. **Root** `extra.patches` — always honored (handled by cweagans `RootComposer` resolver, not filtered).
 2. **Patches file** — always honored.
-3. **Dependencies** `extra.patches` — filtered by this plugin: pass `allowed-dependency-patches`, then drop `ignore-dependency-patches`, then drop URLs listed in `patches-ignore`.
+3. **Dependencies** `extra.patches` — filtered by this plugin: pass `allowed-dependency-patches`, then drop `ignore-dependency-patches`, then drop URLs listed in `patches-ignore`, then drop the patches whose `patches-version-constraints` the installed version does not meet.

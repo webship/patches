@@ -274,6 +274,12 @@
                 "Issue #3607572: Automated Drupal 12 compatibility fixes for yoast_seo 2.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/yoast_seo--2026-10-01--3607572--mr-50.patch",
                 "Issue #3607572: Automated Drupal 12 compatibility fixes for yoast_seo 2.x-dev (core_version_requirement only)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/yoast_seo--2026-10-01--3607572--info-yml.patch"
             }
+        },
+        "patches-version-constraints": {
+            "drupal/ai_agents": {
+                "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-01--3586038--info-yml.patch": "<1.4",
+                "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/ai_agents--2026-10-04--d12--signatures.patch": "<1.4"
+            }
         }
     }
 }
